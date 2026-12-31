@@ -222,7 +222,7 @@
 
     .frame-wrap {
       position: relative;
-      width: min(78vw, 340px);
+      width: min(76vw, 320px);
       aspect-ratio: 4 / 5;
       padding: 12px;
       border-radius: 24px;
@@ -249,8 +249,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 42% 36%;
-      transform: scale(1.38);
+      object-position: 50% 35%;
+      transform: scale(1);
       transform-origin: center center;
       filter: contrast(1.04) saturate(1.08);
     }
@@ -454,10 +454,10 @@
     let launchTimer = 0;
 
     const palette = [
-      '#f3d59b', // champagne gold
-      '#f6b8d0', // blush pink
-      '#c7b2ff', // lavender
-      '#fff4df'  // warm ivory
+      '#f3d59b',
+      '#f6b8d0',
+      '#c7b2ff',
+      '#fff4df'
     ];
 
     function resize() {
@@ -529,7 +529,6 @@
 
       ctx.globalCompositeOperation = 'lighter';
 
-      // Subtle floating bokeh
       for (const p of bokeh) {
         p.x += p.vx;
         p.y += p.vy;
@@ -544,7 +543,6 @@
         ctx.fill();
       }
 
-      // Launch cadence
       launchTimer++;
       const interval = finaleActive ? 22 : 68;
       if (launchTimer >= interval) {
@@ -555,7 +553,6 @@
         }
       }
 
-      // Rockets
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.trail.push({ x: r.x, y: r.y });
@@ -582,7 +579,6 @@
         }
       }
 
-      // Sparks
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.vx *= s.drag;
@@ -607,7 +603,6 @@
       requestAnimationFrame(updateAndDraw);
     }
 
-    // Chapter navigation
     const chapters = [
       document.getElementById('chapter-1'),
       document.getElementById('chapter-2'),
@@ -648,7 +643,6 @@
       }
     }
 
-    // Letter reveal
     const letterParagraphs = Array.from(document.querySelectorAll('.letter-p'));
     const letterCard = document.getElementById('letter-card');
     const letterHint = document.getElementById('letter-hint');
@@ -681,14 +675,12 @@
       letterHint.textContent = 'Take your time reading.';
     });
 
-    // Subtle parallax on pointer / touch
     window.addEventListener('pointermove', (e) => {
       const nx = (e.clientX / Math.max(width, 1) - 0.5) * 14;
       const ny = (e.clientY / Math.max(height, 1) - 0.5) * 10;
       world.style.transform = `translate3d(${-nx * 0.4}px, ${-ny * 0.4}px, 0) scale(1.03)`;
     }, { passive: true });
 
-    // Tap anywhere on finale for extra fireworks
     canvas.style.pointerEvents = 'auto';
     canvas.addEventListener('pointerdown', (e) => {
       if (finaleActive) {
